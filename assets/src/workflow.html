@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 675px; overflow: hidden; }
+  body {
+    font-family: "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #eef4ff; background:
+      radial-gradient(700px 380px at 10% 0%, rgba(94,231,255,.16), transparent 62%),
+      radial-gradient(700px 420px at 92% 10%, rgba(139,92,246,.18), transparent 64%),
+      #070a11;
+    padding: 40px 48px 32px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .k { font: 600 10px/1 "SF Mono", Menlo, monospace; letter-spacing: .22em; color: #5ee7ff; }
+  h1 { margin: 12px 0 0; font-size: 34px; line-height: 1.06; letter-spacing: -.04em; }
+  .sub { margin: 7px 0 0; font-size: 13px; color: #8fa4c4; }
+  .legend { font: 500 10px/1.5 "SF Mono", Menlo, monospace; color: #6f86a8; text-align: right; max-width: 300px; }
+  .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stage {
+    --p: 0;
+    position: relative; min-height: 178px; border-radius: 14px; padding: 16px 16px 14px;
+    border: 1px solid rgba(255,255,255,.09);
+    background: linear-gradient(180deg, rgba(15,22,36,.86), rgba(9,13,21,.9));
+    overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; opacity: calc(var(--p) * .95);
+    background: radial-gradient(240px 140px at 20% 0%, rgba(94,231,255,.18), transparent 70%);
+    pointer-events: none;
+  }
+  .stage.active { border-color: rgba(94,231,255,.42); box-shadow: 0 0 0 1px rgba(94,231,255,.08), 0 18px 50px rgba(0,0,0,.28); }
+  .stage.current { transform: translateY(-2px); border-color: rgba(94,231,255,.85); box-shadow: 0 0 0 1px rgba(94,231,255,.18), 0 0 34px rgba(94,231,255,.16); }
+  .num {
+    display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center;
+    border-radius: 8px; border: 1px solid rgba(255,255,255,.12);
+    font: 700 11px/1 "SF Mono", Menlo, monospace; color: #8fa4c4;
+  }
+  .stage.active .num { color: #071018; background: #5ee7ff; border-color: #5ee7ff; }
+  .name { margin-top: 12px; font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: #f1f6ff; }
+  .tools { margin-top: 7px; font: 500 10.5px/1.55 "SF Mono", Menlo, monospace; color: #8fa4c4; }
+  .tools b { color: #b9c9e4; font-weight: 600; }
+  .meter { position: absolute; left: 16px; right: 16px; bottom: 12px; height: 3px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .meter i { display: block; width: calc(var(--p) * 100%); height: 100%; background: linear-gradient(90deg,#5ee7ff,#9b8cff); }
+  .bottom { margin-top: 18px; display: flex; align-items: center; gap: 14px; }
+  .progress { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .progress i { display: block; width: 0%; height: 100%; background: linear-gradient(90deg,#5ee7ff,#9b8cff,#ffb86b); }
+  .pct { width: 44px; text-align: right; font: 600 11px/1 "SF Mono", Menlo, monospace; color: #b9c9e4; }
+  .foot { margin-top: 10px; display: flex; justify-content: space-between; font: 500 9.5px/1.4 "SF Mono", Menlo, monospace; color: #6f86a8; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="k">WORKFLOW OVERVIEW · 8 STAGES</div>
+      <h1>从参考到成片，一条能跑通的管线</h1>
+      <div class="sub">不是“工具大全”，而是“先选目标，再选工具”。</div>
+    </div>
+    <div class="legend">示意图：展示选型顺序与工具分工，<br>不代表某个工具的实测画面。</div>
+  </div>
+  <div class="grid" id="grid">
+    <div class="stage"><div class="num">01</div><div class="name">参考拆解</div><div class="tools"><b>OpenMotion</b><br>HyperFrames Launches</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">02</div><div class="name">主引擎</div><div class="tools"><b>HyperFrames</b><br>Remotion</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">03</div><div class="name">动效 / 设计</div><div class="tools"><b>GSAP</b><br>iart Motion Skills</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">04</div><div class="name">3D / 空间</div><div class="tools"><b>Blender MCP</b><br>Three.js</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">05</div><div class="name">声音 / 字幕</div><div class="tools"><b>Tone.js / SuperCollider</b><br>Faster-Whisper</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">06</div><div class="name">剪辑 / 口播</div><div class="tools"><b>Video ShotCraft</b><br>SeeCut</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">07</div><div class="name">草稿 / 精剪</div><div class="tools"><b>pyJianYingDraft</b><br>pyCapCut</div><div class="meter"><i></i></div></div>
+    <div class="stage"><div class="num">08</div><div class="name">导出 / 交付</div><div class="tools"><b>FFmpeg</b><br>多平台版本</div><div class="meter"><i></i></div></div>
+  </div>
+  <div class="bottom">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+  <div class="foot"><span>SELECT → BUILD → RENDER → SHIP</span><span>github.com/anthonyhann/awesome-motion-skills</span></div>
+<script>
+  const stages = [...document.querySelectorAll('.stage')];
+  const bar = document.getElementById('bar');
+  const pct = document.getElementById('pct');
+  window.setProgress = (t) => {
+    const p = Math.max(0, Math.min(1, Number(t) || 0));
+    const active = p * stages.length;
+    stages.forEach((el, i) => {
+      const local = Math.max(0, Math.min(1, active - i));
+      el.style.setProperty('--p', local.toFixed(3));
+      el.classList.toggle('active', local > 0.02);
+      el.classList.toggle('current', local > 0.02 && local < 0.98);
+    });
+    bar.style.width = (p * 100).toFixed(2) + '%';
+    pct.textContent = Math.round(p * 100) + '%';
+  };
+  window.setProgress(new URLSearchParams(location.search).get('t') || 0);
+</script>
+</body>
+</html>

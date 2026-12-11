@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    font-family: "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #eef4ff;
+    background:
+      radial-gradient(900px 480px at 14% 12%, rgba(94,231,255,.18), transparent 62%),
+      radial-gradient(760px 520px at 86% 18%, rgba(139,92,246,.22), transparent 64%),
+      radial-gradient(700px 520px at 70% 88%, rgba(183,255,106,.08), transparent 66%),
+      #070a11;
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at 50% 42%, #000 22%, transparent 78%);
+  }
+  .grid::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 0 44%, rgba(7,10,17,.72) 78%, #070a11 100%);
+  }
+  .orb {
+    position: absolute; border-radius: 999px; filter: blur(1px);
+    border: 1px solid rgba(94,231,255,.22);
+    box-shadow: 0 0 80px rgba(94,231,255,.08), inset 0 0 60px rgba(139,92,246,.06);
+  }
+  .orb.a { width: 640px; height: 640px; right: -160px; top: -210px; }
+  .orb.b { width: 420px; height: 420px; left: -160px; bottom: -210px; border-color: rgba(183,255,106,.14); }
+  .content {
+    position: relative; z-index: 2;
+    padding: 74px 92px 58px;
+    height: 100%;
+    display: flex; flex-direction: column;
+  }
+  .topline {
+    display: flex; align-items: center; gap: 14px;
+    font: 600 14px/1.1 "SF Mono", "SFMono-Regular", Menlo, monospace;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: #8fa4c4;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #5ee7ff; box-shadow: 0 0 18px #5ee7ff;
+  }
+  h1 {
+    margin: 54px 0 0;
+    font-size: 152px; line-height: .86; letter-spacing: -.065em;
+    font-weight: 800;
+  }
+  h1 .grad {
+    display: block;
+    background: linear-gradient(100deg, #5ee7ff 0%, #9b8cff 46%, #ffb86b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    margin: 38px 0 0;
+    font-size: 34px; line-height: 1.35; font-weight: 600; letter-spacing: -.02em;
+    color: #eaf1ff;
+  }
+  .sub2 {
+    margin: 14px 0 0;
+    font: 500 18px/1.55 "SF Mono", "SFMono-Regular", Menlo, monospace;
+    color: #8fa4c4; letter-spacing: .01em;
+    max-width: 980px;
+  }
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 42px; max-width: 1280px;
+  }
+  .chip {
+    padding: 11px 16px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.11);
+    background: rgba(255,255,255,.035);
+    font: 600 15px/1 "SF Mono", "SFMono-Regular", Menlo, monospace;
+    color: #b9c9e4;
+    letter-spacing: .02em;
+  }
+  .chip:nth-child(1) { color: #5ee7ff; border-color: rgba(94,231,255,.25); }
+  .chip:nth-child(2) { color: #b7ff6a; border-color: rgba(183,255,106,.22); }
+  .chip:nth-child(3) { color: #ffb86b; border-color: rgba(255,184,107,.22); }
+  .chip:nth-child(4) { color: #9b8cff; border-color: rgba(155,140,255,.24); }
+  .bottom {
+    margin-top: auto;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 30px;
+  }
+  .stats {
+    display: flex; gap: 34px; align-items: center;
+    font: 600 15px/1 "SF Mono", "SFMono-Regular", Menlo, monospace;
+    color: #93a6c6;
+  }
+  .stats b { color: #f4f8ff; font-weight: 700; }
+  .url {
+    font: 500 14px/1 "SF Mono", "SFMono-Regular", Menlo, monospace;
+    color: #6f86a8;
+  }
+  .card {
+    position: absolute; right: 92px; top: 118px; width: 370px;
+    border-radius: 18px; padding: 18px 20px;
+    border: 1px solid rgba(94,231,255,.19);
+    background: linear-gradient(180deg, rgba(14,21,34,.9), rgba(9,13,21,.9));
+    box-shadow: 0 30px 90px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.06);
+  }
+  .card .k {
+    font: 600 11px/1 "SF Mono", Menlo, monospace; letter-spacing: .18em;
+    color: #5ee7ff; text-transform: uppercase;
+  }
+  .card .t { margin-top: 12px; font-size: 18px; font-weight: 700; color: #eef4ff; }
+  .card .l {
+    margin-top: 14px; display: grid; gap: 7px;
+    font: 500 12px/1.45 "SF Mono", Menlo, monospace; color: #8fa4c4;
+  }
+  .card .l span { display: flex; justify-content: space-between; gap: 12px; }
+  .card .l em { color: #b7ff6a; font-style: normal; }
+  .bar { margin-top: 14px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .bar i { display: block; width: 72%; height: 100%; background: linear-gradient(90deg,#5ee7ff,#9b8cff); }
+
+  body.light {
+    background:
+      radial-gradient(900px 480px at 14% 12%, rgba(94,180,255,.18), transparent 62%),
+      radial-gradient(760px 520px at 86% 18%, rgba(139,92,246,.13), transparent 64%),
+      radial-gradient(700px 520px at 70% 88%, rgba(183,255,106,.10), transparent 66%),
+      #f6f8ff;
+    color: #0b1220;
+  }
+  body.light .grid {
+    background-image:
+      linear-gradient(rgba(10,20,40,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,20,40,.06) 1px, transparent 1px);
+  }
+  body.light .grid::after {
+    background: radial-gradient(circle at 50% 50%, transparent 0 44%, rgba(246,248,255,.72) 78%, #f6f8ff 100%);
+  }
+  body.light .orb { border-color: rgba(30,60,120,.14); box-shadow: 0 0 80px rgba(60,120,220,.08); }
+  body.light .topline { color: #5b6b86; }
+  body.light h1 { color: #0b1220; }
+  body.light .sub { color: #16233a; }
+  body.light .sub2 { color: #5b6b86; }
+  body.light .chip { background: rgba(10,20,40,.035); border-color: rgba(10,20,40,.12); color: #42536e; }
+  body.light .card {
+    background: rgba(255,255,255,.78);
+    border-color: rgba(10,20,40,.12);
+    box-shadow: 0 24px 70px rgba(30,50,90,.14), inset 0 1px rgba(255,255,255,.9);
+  }
+  body.light .card .t { color: #0b1220; }
+  body.light .card .l { color: #5b6b86; }
+  body.light .stats { color: #5b6b86; }
+  body.light .stats b { color: #0b1220; }
+  body.light .url { color: #7a8aa3; }
+  body.light .bar { background: rgba(10,20,40,.08); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="content">
+    <div class="topline"><span class="dot"></span> OPEN-SOURCE · CURATED · 2026</div>
+    <h1>Awesome <span class="grad">Motion Skills</span></h1>
+    <p class="sub">做视频、做动效，不再从 30 个工具里迷路。</p>
+    <p class="sub2">A curated map of code-driven video engines, agent skills<br>and AI editing workflows.</p>
+    <div class="chips">
+      <span class="chip">编程视频引擎</span>
+      <span class="chip">动效 Skill</span>
+      <span class="chip">3D / Blender</span>
+      <span class="chip">剪辑自动化</span>
+      <span class="chip">音频 / 字幕</span>
+      <span class="chip">素材 / 算力</span>
+      <span class="chip">导出 / 后期</span>
+      <span class="chip">4 套工作流</span>
+    </div>
+    <div class="bottom">
+      <div class="stats"><span><b>8</b> 个环节</span><span><b>50+</b> 仓库</span><span><b>4</b> 套工作流</span><span><b>MIT</b> 许可</span></div>
+      <div class="url">github.com/anthonyhann/awesome-motion-skills</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="k">SELECT YOUR STACK</div>
+    <div class="t">从目标反推工具，不从工具反推目标</div>
+    <div class="l">
+      <span><b>产品片</b><em>HyperFrames</em></span>
+      <span><b>口播</b><em>Remotion + iart</em></span>
+      <span><b>3D</b><em>Blender + Three.js</em></span>
+      <span><b>交付</b><em>FFmpeg</em></span>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+<script>
+  if (new URLSearchParams(location.search).get('theme') === 'light') {
+    document.body.classList.add('light');
+  }
+</script>
+</body>
+</html>

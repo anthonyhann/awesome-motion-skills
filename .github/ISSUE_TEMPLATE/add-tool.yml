@@ -1,0 +1,64 @@
+name: 推荐一个工具
+description: 推荐一个开源视频/动效/3D/音频工具或 Agent Skill
+title: "[Tool] "
+labels: ["tool-suggestion"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 仓库
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 引擎与全流程
+        - 动效与设计
+        - 3D 与空间
+        - 剪辑与口播
+        - 音频与字幕
+        - 素材与算力
+        - 导出与索引
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 许可证
+      placeholder: MIT / Apache-2.0 / AGPL-3.0 / 未标注
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: 它能做什么
+      placeholder: 一句话说明能力、输入、输出
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: 适合谁 / 不适合谁
+      placeholder: 具体场景，不要只写“很强”
+    validations:
+      required: true
+  - type: input
+    id: demo
+    attributes:
+      label: Demo / 示例链接
+      placeholder: 可运行的 demo、截图、GIF 或示例目录
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 仓库公开可访问
+          required: true
+        - label: 我核对过 LICENSE
+          required: true
+        - label: 这不是现有条目的简单重复
+          required: true
+

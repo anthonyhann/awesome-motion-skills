@@ -2,6 +2,12 @@
 
 感谢你愿意补充这个列表。请保持它“能实际出片、可维护、许可证清晰”。
 
+提交前请同时阅读：
+
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [SECURITY.md](SECURITY.md)
+- [CHANGELOG.md](CHANGELOG.md)
+
 ## 收录标准
 
 新增项目至少满足：
@@ -62,8 +68,25 @@
 - [ ] 没有重复条目
 - [ ] 一句话能力描述准确
 - [ ] 没有把“未标注”写成 MIT/Apache
+- [ ] 已更新 `CHANGELOG.md`（用户能感知的变化）
+- [ ] 新增/替换图片时，Alt 文本含关键信息
+- [ ] README 相对链接指向真实文件
+
+## 视觉资产
+
+- 新增截图/GIF 放到 `assets/`，源文件放 `assets/src/`。
+- 图片必须能说明“能力/工作流/结果”，不要放纯装饰大图。
+- GIF 控制在 5 MB 内，首帧要能看懂；超过 15 秒建议截短视频或拆图。
+- 示意图必须标注“示意图”，不能冒充某个工具的实测画面。
+- 重新生成：`NODE_PATH=... node scripts/render-assets.mjs`（需要 Playwright + 本地 Chrome）。
+
+## 行为准则
+
+讨论工具时对事不对人；不伪造 star/收入/背书；不提交恶意脚本、密钥、Cookie、私有素材。详见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 ## 安全
 
 Skill 可能包含脚本。提交前请检查 `scripts/`、`requirements.txt`、`package.json`，不要在仓库里放 API Key、Cookie、私有素材或未授权字体/音乐。
+
+发现安全问题不要公开贴细节，按 [SECURITY.md](SECURITY.md) 报告。
 

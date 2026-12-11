@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    font-family: "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #eef4ff; background:
+      radial-gradient(800px 480px at 12% 8%, rgba(94,231,255,.14), transparent 60%),
+      radial-gradient(900px 520px at 88% 12%, rgba(139,92,246,.18), transparent 64%),
+      #070a11;
+    padding: 66px 82px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+  .k { font: 600 13px/1 "SF Mono", Menlo, monospace; letter-spacing: .22em; color: #5ee7ff; }
+  h1 { margin: 18px 0 0; font-size: 54px; line-height: 1.04; letter-spacing: -.045em; }
+  .sub { margin: 12px 0 0; font-size: 19px; color: #8fa4c4; }
+  .note { font: 500 12px/1.5 "SF Mono", Menlo, monospace; color: #6f86a8; text-align: right; max-width: 300px; }
+  .grid { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card {
+    position: relative; min-height: 300px; border-radius: 18px; padding: 26px 28px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: linear-gradient(180deg, rgba(15,22,36,.92), rgba(9,13,21,.92));
+    box-shadow: 0 24px 70px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.05);
+    overflow: hidden;
+  }
+  .card::after {
+    content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+    right: -110px; top: -130px; border: 1px solid currentColor; opacity: .16;
+  }
+  .card.a { color: #5ee7ff; }
+  .card.b { color: #b7ff6a; }
+  .card.c { color: #ffb86b; }
+  .card.d { color: #9b8cff; }
+  .letter { font: 700 15px/1 "SF Mono", Menlo, monospace; letter-spacing: .14em; opacity: .95; }
+  .title { margin-top: 18px; font-size: 27px; line-height: 1.2; font-weight: 750; color: #f3f7ff; letter-spacing: -.02em; }
+  .desc { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #8fa4c4; }
+  .chain { margin-top: 22px; display: grid; gap: 8px; }
+  .step { display: flex; align-items: center; gap: 10px; font: 500 13px/1.35 "SF Mono", Menlo, monospace; color: #b9c9e4; }
+  .step i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; box-shadow: 0 0 10px currentColor; }
+  .step b { color: #f1f6ff; font-weight: 650; }
+  .footer { margin-top: 28px; display: flex; justify-content: space-between; gap: 20px; font: 500 12px/1 "SF Mono", Menlo, monospace; color: #6f86a8; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="k">FOUR OPINIONATED STACKS</div>
+      <h1>四条能直接开工的路线</h1>
+      <div class="sub">从参考到成片，按目标选一套，不要同时装 30 个工具。</div>
+    </div>
+    <div class="note">示意图：工具链选型，不代表某个工具的实测画面。完整列表见 README。</div>
+  </div>
+  <div class="grid">
+    <div class="card a">
+      <div class="letter">A · COMMERCIAL FILM</div>
+      <div class="title">商业产品片 / 品牌短片</div>
+      <div class="desc">有参考、有产品素材，要一条能发官网和社交平台的成片。</div>
+      <div class="chain">
+        <div class="step"><i></i><b>OpenMotion</b> 拆参考</div>
+        <div class="step"><i></i><b>HyperFrames + GSAP</b> 搭画面/动效</div>
+        <div class="step"><i></i><b>Video ShotCraft</b> 镜头配方</div>
+        <div class="step"><i></i><b>pyJianYingDraft</b> 草稿 → <b>FFmpeg</b> 交付</div>
+      </div>
+    </div>
+    <div class="card b">
+      <div class="letter">B · TALKING HEAD</div>
+      <div class="title">口播 / 知识视频包装</div>
+      <div class="desc">真人或数字人口播，重点是把字幕、章节卡和 B-roll 做到跟话走。</div>
+      <div class="chain">
+        <div class="step"><i></i><b>Faster-Whisper</b> 逐字时间轴</div>
+        <div class="step"><i></i><b>Remotion + iart Motion Skills</b> 包装层</div>
+        <div class="step"><i></i><b>pyJianYingDraft</b> 叠进剪映精剪</div>
+        <div class="step"><i></i><b>FFmpeg</b> 响度/字幕/竖屏</div>
+      </div>
+    </div>
+    <div class="card c">
+      <div class="letter">C · 3D / EXPLAINER</div>
+      <div class="title">3D 产品 / 科技感 / 科普</div>
+      <div class="desc">需要真实 3D、机械结构或数学/物理讲解，不满足于平面动效。</div>
+      <div class="chain">
+        <div class="step"><i></i><b>Blender MCP + Skills</b> 建模/材质/灯光</div>
+        <div class="step"><i></i><b>Three.js</b> Web 3D/透明素材</div>
+        <div class="step"><i></i><b>Motion Canvas / ManimGX</b> 技术解释</div>
+        <div class="step"><i></i><b>HyperFrames / Remotion</b> → <b>FFmpeg</b></div>
+      </div>
+    </div>
+    <div class="card d">
+      <div class="letter">D · AUTOMATION</div>
+      <div class="title">全自动 / 批量生产</div>
+      <div class="desc">模板、数据和素材都稳定，目标是批量出片而不是单条精修。</div>
+      <div class="chain">
+        <div class="step"><i></i><b>OpenMontage</b> 全自动管线</div>
+        <div class="step"><i></i>或 <b>Video ShotCraft + pyJianYingDraft</b></div>
+        <div class="step"><i></i>模板替换 / 批量渲染</div>
+        <div class="step"><i></i><b>FFmpeg</b> 批量导出</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>github.com/anthonyhann/awesome-motion-skills</span><span>8 categories · 50+ repos · 4 stacks</span></div>
+</body>
+</html>

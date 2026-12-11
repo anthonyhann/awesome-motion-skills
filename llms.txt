@@ -1,0 +1,29 @@
+# Awesome Motion Skills
+
+> A curated list of open-source agent skills, code-driven video engines and AI editing workflows.
+
+## Start here
+
+- README: https://github.com/anthonyhann/awesome-motion-skills
+- Full guide: https://github.com/anthonyhann/awesome-motion-skills/blob/main/docs/guide.md
+- Licensing: https://github.com/anthonyhann/awesome-motion-skills/blob/main/docs/licensing.md
+
+## What this repo is for
+
+Choose a minimal video/motion stack by goal, not by tool count.
+
+## Four stacks
+
+1. Commercial product film: OpenMotion -> HyperFrames + GSAP -> Video ShotCraft -> pyJianYingDraft/pyCapCut -> FFmpeg.
+2. Talking-head packaging: Faster-Whisper -> Remotion + iart Motion Skills -> pyJianYingDraft -> FFmpeg.
+3. 3D/explainer: Blender MCP + Blender Skills -> Three.js -> Motion Canvas/ManimGX -> FFmpeg.
+4. Automation/batch: OpenMontage or Video ShotCraft + pyJianYingDraft -> FFmpeg.
+
+## Core 10
+
+HyperFrames, Remotion, GSAP, iart Motion Skills, Video ShotCraft, pyJianYingDraft, Blender MCP + Blender Skills, Three.js Skills, Faster-Whisper, FFmpeg.
+
+## License
+
+The list content is MIT. Each linked project keeps its own license. Check the linked repository LICENSE before commercial use.
+

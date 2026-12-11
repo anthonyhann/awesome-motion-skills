@@ -1,48 +1,129 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero.png">
+  <img src="assets/hero-light.png" alt="Awesome Motion Skills：8 个视频生产环节、50+ 开源仓库、4 套工作流" width="100%">
+</picture>
+
 # Awesome Motion Skills
 
-> 精选开源 Agent Skills、编程视频引擎与 AI 剪辑工作流。  
-> A curated list of open-source agent skills, code-driven video engines and AI editing workflows.
+### 做视频、做动效，不再从 30 个工具里迷路
+
+一份按生产管线整理的精选列表：从参考拆解、编程视频、动效、3D、声音、字幕，到剪映/CapCut 草稿和 FFmpeg 交付。
+**50+ 个开源仓库，7 个分类，4 套能直接开工的工作流。**
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![中文](https://img.shields.io/badge/README-%E4%B8%AD%E6%96%87-blue)](README.md)
+[![Categories](https://img.shields.io/badge/categories-7-5ee7ff)](#-分类目录)
+[![Repos](https://img.shields.io/badge/repos-50%2B-9b8cff)](#-可枚举数据)
+[![Stacks](https://img.shields.io/badge/stacks-4-b7ff6a)](#-四条工作流)
+[![Updated](https://img.shields.io/badge/updated-2026--12--11-ffb86b)](#-更新日志)
+
+[30 秒选型](#-30-秒选型) · [工作流](#-四条工作流) · [S 级 10 件套](#-s-级-10-件套) · [能力](#-这个仓库能给你什么) · [分类目录](#-分类目录) · [许可证](#-license) · [关于](#-关于这个仓库) · [贡献](#-贡献)
+
+</div>
 
 ---
 
-## 这是什么
+## 🎯 30 秒选型
 
-这不是“AI 视频工具大全”，而是一份**能真正串成生产管线**的精选列表。
+先按你的处境选一条路，不要从“装哪个工具”开始。
 
-它覆盖：
+| 你的处境 | 直接看 | 推荐起点 |
+|---|---|---|
+| 我有一条参考视频，想换成自己的产品/品牌 | [四条工作流 A](#a-商业产品片--品牌短片) | `OpenMotion` → `HyperFrames + GSAP` |
+| 我要做产品发布片/品牌短片，最后进剪映 | [四条工作流 A](#a-商业产品片--品牌短片) | `HyperFrames` + `Video ShotCraft` + `pyJianYingDraft` |
+| 我是真人口播/数字人，想加字幕、章节卡、B-roll | [四条工作流 B](#b-口播--知识视频包装) | `Faster-Whisper` + `Remotion` + `iart Motion Skills` |
+| 我要做 3D 产品、机械原理、数学/物理讲解 | [四条工作流 C](#c-3d-产品--科技感--科普) | `Blender MCP + Skills` + `Three.js` / `ManimGX` |
+| 我要批量出片、矩阵账号、模板化生产 | [四条工作流 D](#d-全自动--批量) | `Video ShotCraft` + `pyJianYingDraft` 或 `OpenMontage` |
+| 我只想知道“到底装哪几个” | [S 级 10 件套](#-s-级-10-件套) | 先装 10 个核心，其余按需 |
 
-- 用代码做视频的引擎：HyperFrames、Remotion、Motion Canvas、ManimGX
-- 动效与设计 Skill：GSAP、iart Motion Skills、Theatre.js、React Bits
-- 3D 与 Blender：Blender MCP、Blender Skills、Three.js、img2threejs
-- 剪辑自动化：Video ShotCraft、pyJianYingDraft、pyCapCut、SeeCut、Editroom
-- 音频、字幕、素材、算力与导出：Faster-Whisper、Tone.js、SuperCollider、FFmpeg
-
-**每个项目都给出 GitHub 地址、能力定位、适用场景和许可证。**
-
----
-
-## 收录标准
-
-一个项目要被收录，至少满足：
-
-1. **公开可访问**：有公开 GitHub 仓库和 README。
-2. **能实际出片**：不是纯 prompt 合集，能生成/处理视频、动效、3D 或音频。
-3. **有明确入口**：CLI、SDK、Skill、模板或可运行示例至少有一个。
-4. **许可证可查**：仓库必须标明许可证；没有许可证的默认“保留所有权利”，会在表中标注。
-5. **不做重复堆叠**：同一能力优先收录更成熟、可组合性更强的项目；替代关系在文中说明。
-
-> Star 数只作参考，不作为收录依据。成熟度、维护状态、许可证和实际工作流更重要。
+> 国际版 CapCut 用户：把 `pyJianYingDraft` 换成 `pyCapCut`。它同源，但目前不能自动导出，且许可证未标注。
 
 ---
 
-## S 级 10 件套
+## 🎞 四条工作流
 
-如果你只想先跑通一条片，装这 10 个：
+![四条工作流路线：商业产品片、口播包装、3D/科普、全自动批量](assets/stacks.png)
+
+> 示意图：工具链选型，不代表某个工具的实测画面。完整工具表见[分类目录](#-分类目录)。
+
+### A. 商业产品片 / 品牌短片
+
+```text
+OpenMotion（拆参考）
+  → HyperFrames + GSAP（搭画面/动效）
+  → Video ShotCraft（镜头配方）
+  → Blender/Three.js（需要 3D 时）
+  → pyJianYingDraft / pyCapCut（草稿）
+  → FFmpeg（交付/多版本）
+```
+
+**适合**：产品发布、App 推广、品牌 15～30 秒片。**不适合**：真人长视频多机位精剪；那仍然用 Premiere/Resolve/剪映。
+
+### B. 口播 / 知识视频包装
+
+```text
+Faster-Whisper（逐字时间轴）
+  → Remotion + iart Motion Skills（字幕/章节卡/图表/B-roll）
+  → HyperFrames（需要 HTML/GSAP 镜头时）
+  → pyJianYingDraft（叠进剪映精剪）
+  → FFmpeg（响度/字幕/竖屏）
+```
+
+**适合**：真人口播、课程、知识科普、数字人视频。**不适合**：完全不想写代码/不想装环境；直接用剪映模板更快。
+
+### C. 3D 产品 / 科技感 / 科普
+
+```text
+Blender MCP + Blender Skills（建模/材质/灯光/动画）
+  → img2threejs / Three.js Skills（Web 3D/透明素材）
+  → Motion Canvas 或 ManimGX（技术/数学解释）
+  → HyperFrames/Remotion（合成）
+  → FFmpeg（交付）
+```
+
+**适合**：3D 产品演示、机械原理、数学/物理讲解、科技感 opener。**不适合**：没有 GPU/不想学 Blender；先用 Three.js 做轻量版本。
+
+### D. 全自动 / 批量
+
+```text
+OpenMontage（全自动管线）
+  或
+Video ShotCraft + pyJianYingDraft（模板化批量）
+  → FFmpeg（批量导出）
+```
+
+**适合**：批量短视频、矩阵账号、个性化营销。**不适合**：需要强创意控制、逐帧审片；全自动仍需人工终审。
+
+---
+
+## 🔁 8 环节动态管线
+
+![从参考到成片的 8 环节工作流示意](assets/workflow.gif)
+
+> 示意图：从参考拆解 → 主引擎 → 动效 → 3D → 声音/字幕 → 剪辑 → 草稿 → 交付。
+> 这不是某个工具的实测录像，而是本仓库的选型顺序。
+
+对应 8 个环节：
+
+| 环节 | 主力 | 专项补强 |
+|---|---|---|
+| 1. 参考拆解 | OpenMotion | HyperFrames Launches、Gemini DemoLab |
+| 2. 主引擎 | HyperFrames、Remotion | RAEA、Motion Canvas、ManimGX |
+| 3. 动效/设计 | GSAP、iart Motion Skills | Theatre.js、React Bits、Magic UI、transitions.dev |
+| 4. 3D/空间 | Blender MCP + Skills、Three.js | img2threejs、Anatomy、TSL Textures、Ammo.js |
+| 5. 声音/字幕 | Tone.js、SuperCollider、Faster-Whisper | Gemini API CLI、Whisper.cpp |
+| 6. 剪辑/口播 | Video ShotCraft、SeeCut | Editroom、OpenMontage |
+| 7. 草稿/精剪 | pyJianYingDraft、pyCapCut | 剪映/CapCut 手动精剪 |
+| 8. 导出/交付 | FFmpeg | HyperFrames/Remotion 内置渲染、RAEA |
+
+---
+
+## 🧰 S 级 10 件套
+
+如果你只想先跑通一条片，装这 10 个。
 
 | # | 项目 | 角色 | 许可证 | GitHub |
 |---|---|---|---|---|
@@ -57,27 +138,71 @@
 | 9 | **Faster-Whisper** | 本地逐字时间轴，字幕/卡点底座 | MIT | [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
 | 10 | **FFmpeg** | 拼接、转码、压缩、字幕、响度、多版本 | LGPL/GPL | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) |
 
-> 国际版 CapCut 用户：把第 6 项换成 [pyCapCut](https://github.com/GuanYixuan/pyCapCut)。它和 pyJianYingDraft 同源，但目前不能自动导出，且许可证未标注。
+---
+
+## ✨ 这个仓库能给你什么
+
+这不是一个工具，也不是“最佳榜单”。它是一张**选型地图**：
+
+| 你能得到 | 具体是什么 |
+|---|---|
+| **按目标选工具** | 4 套工作流，分别对应产品片、口播、3D/科普、批量生产 |
+| **不重复安装** | 同一能力只保留更成熟/更可组合的项目，写清替代关系 |
+| **许可证预警** | 商用、非商用、AGPL、FSL、未标注，全部标出 |
+| **能直接点开** | 每个项目都有 GitHub 地址、能力定位、适用场景 |
+| **可复现视觉** | `assets/src/` 里是 hero、路线图、GIF 的源文件；`scripts/render-assets.mjs` 可重录，说明见 [assets/README.md](assets/README.md) |
+| **AI 可读** | 给 Agent 一段口令，或直接读 [llms.txt](llms.txt)，让它按你的目标选 stack 并给 15 秒测试片方案 |
+
+### 怎么用这个仓库
+
+**方式 1：人工选型（3 分钟）**
+
+1. 在[30 秒选型](#-30-秒选型)里找到你的处境。
+2. 打开对应工作流，按链路点开 2～3 个仓库。
+3. 先跑一条 15 秒测试片，再决定要不要加工具。
+
+**方式 2：让 AI Agent 帮你选**
+
+把下面这段直接粘给 Codex / Claude Code / Cursor：
+
+```text
+请阅读 https://github.com/anthonyhann/awesome-motion-skills 的 README 和 docs/guide.md。
+我的目标是：{{产品片 / 口播包装 / 3D 科普 / 批量短视频}}。
+请按我的目标推荐一套最小 stack（不超过 4 个工具），给出：
+1) 每个工具的 GitHub 地址和许可证；
+2) 安装命令；
+3) 一条 15 秒测试片的制作步骤；
+4) 哪些工具现在不要装，为什么。
+```
+
+**方式 3：先看完整指南**
+
+- [docs/guide.md](docs/guide.md)：890 行完整选型分析、替代关系、许可证细节、30 天路线
+- [docs/licensing.md](docs/licensing.md)：许可证红绿灯
+- [CONTRIBUTING.md](CONTRIBUTING.md)：新增工具的标准
+
+> 前提：你需要能装 Node/Python/FFmpeg 的环境。纯手机、无电脑、不想装环境，直接用剪映/CapCut 模板更快。
 
 ---
 
-## 目录
+## 📊 可枚举数据
 
-- [引擎与全流程](#引擎与全流程)
-- [动效与设计](#动效与设计)
-- [3D 与空间](#3d-与空间)
-- [剪辑与口播](#剪辑与口播)
-- [音频与字幕](#音频与字幕)
-- [素材与算力](#素材与算力)
-- [导出与后期](#导出与后期)
-- [四套工作流](#四套工作流)
-- [许可证红绿灯](#许可证红绿灯)
-- [完整指南](#完整指南)
-- [贡献](#贡献)
+| 指标 | 数值 | 复现方式 |
+|---|---:|---|
+| 生产环节 | 8 | 见[8 环节动态管线](#-8-环节动态管线) |
+| 分类 | 7 | 见[分类目录](#-分类目录) |
+| GitHub 仓库链接 | 50+ | `rg -o 'https://github.com/[^ )]+' README.md | sort -u | wc -l` |
+| S 级核心 | 10 | 见[S 级 10 件套](#-s-级-10-件套) |
+| 工作流 | 4 | 见[四条工作流](#-四条工作流) |
+| 许可证核验日期 | 2026-12-11 | 每个项目的 `LICENSE` / PyPI / npm 元数据 |
+
+> 这些数字都可以在仓库里数出来。没有 star、收入、用户数、benchmark 这类无法复现的“装饰性大数字”。
 
 ---
 
-## 引擎与全流程
+## 🧭 分类目录
+
+### 引擎与全流程
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -92,9 +217,7 @@
 | **Brag** | 一条命令把项目网站变成 20 秒发布片，底层 HyperFrames | 独立开发者/开源项目发布 | MIT | [latent-spaces/brag](https://github.com/latent-spaces/brag) |
 | **OpenMontage** | 12 条制作管线、700+ Skill/知识文件，全自动成片 | 全自动实验、批量生产 | AGPL-3.0 | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) |
 
----
-
-## 动效与设计
+### 动效与设计
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -111,9 +234,7 @@
 | **Ammo.js** | Bullet 物理引擎移植，刚体/碰撞/约束 | 3D 物理运动 | zlib | [kripken/ammo.js](https://github.com/kripken/ammo.js) |
 | **TSL Textures** | Three.js TSL 程序化纹理集合 | 程序化材质/背景 | MIT | [boytchev/tsl-textures](https://github.com/boytchev/tsl-textures) |
 
----
-
-## 3D 与空间
+### 3D 与空间
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -129,9 +250,7 @@
 | **Anatomy** | 等距机械插画：SVG + WebGL + 3D | 技术原理解释 | MIT | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) |
 | **HyperFrames Launches** | HeyGen 发布片 HyperFrames 源码 | 镜头编排参考 | Apache-2.0（媒体另算） | [heygen-com/hyperframes-launches](https://github.com/heygen-com/hyperframes-launches) |
 
----
-
-## 剪辑与口播
+### 剪辑与口播
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -143,9 +262,7 @@
 | **OpenMontage** | 全自动管线：脚本 → 素材 → 剪辑 → Remotion 合成 | 全自动实验 | AGPL-3.0 | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) |
 | **gbro-collage-broll** | 半调纸拼贴 B-roll：口播 → 隐喻 → 静帧 → Gemini Omni 首尾帧 | 特定风格口播 | MIT | [pyang5166/gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) |
 
----
-
-## 音频与字幕
+### 音频与字幕
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -155,9 +272,7 @@
 | **SuperCollider Skill** | 教 Agent 写/调试 SuperCollider | 音频 Agent 工作流 | MIT | [auto-duan/supercollider-skill](https://github.com/auto-duan/supercollider-skill) |
 | **Gemini API CLI** | TTS、音乐、视频、图像、转写、分析 | Gemini 资产生成 | Apache-2.0 | [google-gemini/gemini-api-cli](https://github.com/google-gemini/gemini-api-cli) |
 
----
-
-## 素材与算力
+### 素材与算力
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -167,9 +282,7 @@
 | **Google Colab CLI** | 命令行开 L4/A100/H100/TPU，跑重活 | 无本地显卡 | Apache-2.0 | [googlecolab/google-colab-cli](https://github.com/googlecolab/google-colab-cli) |
 | **Real-ESRGAN** | 视频/图片超分修复 | 老片/低清素材 | BSD-3-Clause | [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) |
 
----
-
-## 导出与后期
+### 导出与索引
 
 | 项目 | 能力 | 最适合 | 许可证 | 链接 |
 |---|---|---|---|---|
@@ -179,95 +292,57 @@
 
 ---
 
-## 四套工作流
+## ⚠️ 什么时候别用这个仓库
 
-### A. 商业产品片 / 品牌短片
-
-```text
-OpenMotion（拆参考）
-  → HyperFrames + GSAP（搭画面/动效）
-  → Video ShotCraft（镜头配方）
-  → Blender/Three.js（需要 3D 时）
-  → pyJianYingDraft / pyCapCut（草稿）
-  → FFmpeg（交付/多版本）
-```
-
-### B. 口播 / 知识视频包装
-
-```text
-Faster-Whisper（逐字时间轴）
-  → Remotion + iart Motion Skills（字幕/章节卡/图表/B-roll）
-  → HyperFrames（需要 HTML/GSAP 镜头时）
-  → pyJianYingDraft（叠进剪映精剪）
-  → FFmpeg（响度/字幕/竖屏）
-```
-
-### C. 3D 产品 / 科技感 / 科普
-
-```text
-Blender MCP + Blender Skills（建模/材质/灯光/动画）
-  → img2threejs / Three.js Skills（Web 3D/透明素材）
-  → Motion Canvas 或 ManimGX（技术/数学解释）
-  → HyperFrames/Remotion（合成）
-  → FFmpeg（交付）
-```
-
-### D. 全自动 / 批量
-
-```text
-OpenMontage（全自动管线）
-  或
-Video ShotCraft + pyJianYingDraft（模板化批量）
-  → FFmpeg（批量导出）
-```
+- **你想要“一键成片”且完全不想装环境**：先用剪映/CapCut 模板；这里大多数工具要 Node/Python/FFmpeg。
+- **你要剪真人长视频、多机位、复杂调色**：用 Premiere/Resolve/剪映；这里的工具主要做包装层和生成层。
+- **你没有 API Key/GPU，也不想折腾**：先从 HyperFrames + FFmpeg 开始，别一上来装 Blender/ManimGX/RAEA。
+- **你需要法律保证**：本仓库只做许可证标注，不构成法律意见；商用前请读对应仓库 `LICENSE` 和模型服务条款。
+- **你想要“无人值守全自动”**：OpenMontage 也仍需人工终审；全自动不等于零审片。
 
 ---
 
-## 许可证红绿灯
+## 📜 License
 
-| 颜色 | 含义 | 项目 |
-|---|---|---|
-| 🟢 | 商用友好 | HyperFrames、OpenMotion、Video ShotCraft、pyJianYingDraft、Editroom、iart、Three.js、GSAP（custom free）、Faster-Whisper、FFmpeg（LGPL/GPL） |
-| 🟡 | 可用但有条件 | Remotion（4+ 人公司需授权）、React Bits（不可转售组件）、transitions.dev（不可重打包）、Theatre.js（Studio AGPL）、Blender MCP（GPL）、ManimGX（wheel GPL） |
-| 🟠 | 许可证未标注 | **pyCapCut**（默认保留所有权利，商用前确认） |
-| 🔴 | 非商用/强 copyleft | **SeeCut**（PolyForm Noncommercial）、**OpenMontage**（AGPL） |
+本仓库内容采用 [MIT](LICENSE) © 2026 anthonyhann and awesome-motion-skills contributors。
 
-> 许可证可能随版本变化。使用前请打开仓库 `LICENSE` 再确认。完整说明见 [docs/licensing.md](docs/licensing.md)。
+**每个被收录项目保留自己的许可证。** 本仓库的 MIT 不改变第三方项目的授权；商用/分发前请打开对应仓库的 `LICENSE`。许可证红绿灯见 [docs/licensing.md](docs/licensing.md)。
 
 ---
 
-## 完整指南
+## 🙋 关于这个仓库
 
-更长的选型分析、替代关系、许可证细节、30 天学习路线，见：
+我是 [anthonyhann](https://github.com/anthonyhann)，平时做视频内容脚本和 AI 工作流。这个列表来自我在 `视频内容脚本` 项目里的实际选型笔记：先被工具名淹没，后来按“参考 → 画面 → 声音 → 剪辑 → 交付”重新排了一遍，才发现真正需要的是**一条能跑通的管线**，不是 30 个收藏夹链接。
 
-- [docs/guide.md](docs/guide.md) — 完整中文指南
-- [docs/licensing.md](docs/licensing.md) — 许可证红绿灯
-- [CONTRIBUTING.md](CONTRIBUTING.md) — 贡献指南
+这个仓库的立场：
 
----
+- **不是广告位**：没有付费上榜，也没有返佣链接；如果以后有赞助，会在条目里明确标注。
+- **不是 benchmark**：不说“最强/最好”，只写“更适合什么场景”和“什么时候别用”。
+- **不是法律意见**：许可证会变，商用前自己再核一遍。
+- **会更新**：最后更新 2026-12-11；新增工具走 PR，标准见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 贡献
+**联系**：GitHub Issues / Discussions。安全问题走 [SECURITY.md](SECURITY.md)，不要公开贴敏感信息。
 
-欢迎 PR。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-简单规则：
-
-- 只收录公开、可运行、有许可证的项目。
-- 同一能力优先合并到现有条目，不重复堆叠。
-- 新增条目必须给 GitHub 地址、许可证、适用场景。
-- 没有 LICENSE 的项目标记“未标注”，不能默认可商用。
+About 的 Description / Topics 建议和 `gh api` 设置命令见 [docs/repo-about.md](docs/repo-about.md)。
 
 ---
 
-## Credits
+## 🤝 贡献
 
-- 灵感来源：[@double_burger_2 的 Neon / 动效工具清单](https://x.com/double_burger_2/status/2127239413810000052)
-- 中文社区补充：`视频动效skill.md` 及其作者
-- 所有被收录项目的作者与维护者
+欢迎 PR。请先读：
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — 收录标准、格式、去重规则
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — 行为准则
+- [SECURITY.md](SECURITY.md) — 安全问题报告
+- [CHANGELOG.md](CHANGELOG.md) — 更新日志
+
+一句话规则：**只收录公开、可运行、有许可证、能实际出片的项目；没有 LICENSE 就标“未标注”，不能默认可商用。**
 
 ---
 
-## Disclaimer
+## 📝 更新日志
 
-本列表只做信息整理，不构成法律建议。每个项目保留自己的许可证；使用、修改、商用、分发前请阅读对应仓库的 `LICENSE`。列表内容以 2026-12-11 的仓库状态为准，后续可能变化。
+见 [CHANGELOG.md](CHANGELOG.md)。最近：
+
+- **2026-12-11**：初始版本；8 环节、7 分类、50+ 仓库、4 套工作流；补 hero、路线图、GIF。
 
