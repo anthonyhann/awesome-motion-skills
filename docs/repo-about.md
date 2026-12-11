@@ -29,11 +29,7 @@ blender
 
 **Homepage**
 
-如果暂时没有独立落地页，可以留空，或填：
-
-```text
-https://github.com/anthonyhann/awesome-motion-skills
-```
+如果暂时没有独立落地页，建议**留空**。不要把 README/blob 链接硬填成 homepage；GitHub 可能拒绝保存。
 
 **Social preview**
 

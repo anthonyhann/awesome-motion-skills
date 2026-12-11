@@ -323,7 +323,7 @@ Video ShotCraft + pyJianYingDraft（模板化批量）
 
 **联系**：GitHub Issues / Discussions。安全问题走 [SECURITY.md](SECURITY.md)，不要公开贴敏感信息。
 
-About 的 Description / Topics 建议和 `gh api` 设置命令见 [docs/repo-about.md](docs/repo-about.md)。
+About 的 Description / Topics 已设置；后续维护和 `gh api` 命令见 [docs/repo-about.md](docs/repo-about.md)。
 
 ---
 
