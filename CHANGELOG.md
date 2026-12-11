@@ -20,4 +20,5 @@
 - README 首屏加入 hero、四条工作流截图、8 环节 GIF，并补“30 秒选型 / 怎么用 / AI 口令 / 什么时候别用 / 关于”。
 - 新增 `CODE_OF_CONDUCT.md`、`SECURITY.md`、`CHANGELOG.md`、`.github/` 模板和 `docs/repo-about.md`。
 - GitHub About 已设置英文描述和 10 个 topics；Website 暂未设置（没有独立落地页）。
+- 新增“Agent 使用场景”：选型、搭建、分镜、素材/声音、实现/渲染、质检、交付，以及 Agent 边界和执行口令。
 

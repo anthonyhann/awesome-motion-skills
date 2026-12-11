@@ -19,8 +19,9 @@
 [![Repos](https://img.shields.io/badge/repos-50%2B-9b8cff)](#-可枚举数据)
 [![Stacks](https://img.shields.io/badge/stacks-4-b7ff6a)](#-四条工作流)
 [![Updated](https://img.shields.io/badge/updated-2026--12--11-ffb86b)](#-更新日志)
+[![Agent-ready](https://img.shields.io/badge/agent--ready-8b5cf6)](#-agent-使用场景)
 
-[30 秒选型](#-30-秒选型) · [工作流](#-四条工作流) · [S 级 10 件套](#-s-级-10-件套) · [能力](#-这个仓库能给你什么) · [分类目录](#-分类目录) · [许可证](#-license) · [关于](#-关于这个仓库) · [贡献](#-贡献)
+[30 秒选型](#-30-秒选型) · [工作流](#-四条工作流) · [S 级 10 件套](#-s-级-10-件套) · [Agent 场景](#-agent-使用场景) · [分类目录](#-分类目录) · [许可证](#-license) · [关于](#-关于这个仓库) · [贡献](#-贡献)
 
 </div>
 
@@ -182,6 +183,57 @@ Video ShotCraft + pyJianYingDraft（模板化批量）
 - [CONTRIBUTING.md](CONTRIBUTING.md)：新增工具的标准
 
 > 前提：你需要能装 Node/Python/FFmpeg 的环境。纯手机、无电脑、不想装环境，直接用剪映/CapCut 模板更快。
+
+---
+
+## 🤖 Agent 使用场景
+
+这个仓库不只给人看，也给 Agent 读。推荐把 Agent 放在“选型、执行、质检”三个位置，而不是让它自由发挥。
+
+| 场景 | 你对 Agent 说 | Agent 应该做什么 | 主要工具 | 交付物 |
+|---|---|---|---|---|
+| **选型顾问** | “我要做 20 秒产品片，预算 0，能商用” | 读 README / `llms.txt` / `docs/licensing.md`；按目标选 ≤4 个工具；先查许可证 | 本仓库 + 许可证表 | 一页 stack + 风险清单 |
+| **安装搭建** | “按这个 stack 装好并跑通最小 demo” | 安装 skills/CLI；建项目；跑一条 15 秒测试片 | HyperFrames、Remotion、GSAP、FFmpeg | 可运行工程 |
+| **分镜/镜头计划** | “把这段口播拆成 8 个镜头” | 读脚本/SRT；选镜头卡；输出分镜表和时间线 | Video ShotCraft、iart、OpenMotion | `storyboard.md` / 时间线 |
+| **素材与声音** | “给这 8 个镜头配 B-roll、音效和字幕” | 生成/检索素材；TTS/音乐；逐字时间轴 | Gemini API CLI、gflow-cli、Tone.js、Faster-Whisper | 素材包 + SRT/WAV |
+| **代码实现/渲染** | “按分镜实现并渲染 15 秒版本” | 写 HTML/React/Three.js；渲染帧；合成音频 | HyperFrames、Remotion、Three.js、Blender MCP | MP4/ProRes/PNG |
+| **质检/迭代** | “检查字幕、音画同步、黑边、响度” | `ffprobe` + 抽帧 + 音量分析；列问题；改一版再对比 | FFmpeg、Faster-Whisper | QA 报告 + 新版 |
+| **交付/归档** | “出 16:9 / 9:16 / 1:1 三版” | 生成剪映/CapCut 草稿；批量转码、字幕、响度 | pyJianYingDraft、pyCapCut、FFmpeg | 多版本 + 可编辑草稿 |
+
+### Agent 最小执行流程
+
+1. **读三份文件**：`README.md` → `llms.txt` → `docs/licensing.md`。
+2. **先问清三件事**：目标（产品片/口播/3D/批量）、时长与画幅、是否商用。
+3. **选 ≤4 个工具**：先不装 Blender/ManimGX/OpenMontage 这类重工具。
+4. **做 15 秒测试片**：先验证字幕、音画同步、透明通道、字体，不要直接上长片。
+5. **机器质检**：`ffprobe` 看时长/帧率/分辨率；抽 3 帧看字幕/安全区；听一遍音频。
+6. **人工终审后再批量**：品牌事实、版权、许可证、最终混音必须由人确认。
+
+### Agent 执行口令
+
+```text
+你是视频制片 Agent。先读：
+https://github.com/anthonyhann/awesome-motion-skills 的 README、llms.txt、docs/licensing.md
+
+我的目标：{{产品片 / 口播包装 / 3D 科普 / 批量短视频}}
+时长与画幅：{{15 秒 / 9:16}}
+商用：{{是 / 否}}
+
+请按以下格式输出：
+1) 推荐 ≤4 个工具的 stack，逐个给 GitHub 和许可证；
+2) 明确哪些工具现在不要装，为什么；
+3) 15 秒测试片的分镜、时间线和安装/渲染命令；
+4) 渲染后你要做的 3 项质检；
+5) 必须由我人工确认的 3 件事。
+```
+
+### Agent 边界
+
+- 不要一次装 8 个工具；先跑通一条片。
+- 不要把“未标注 LICENSE”当 MIT；不要把 SeeCut 用于商业项目。
+- 不要把“渲染成功”当成“内容正确”；必须抽帧、听音频、看字幕。
+- 不要在未确认品牌事实、版权、肖像权的情况下发布。
+- 不要把 API Key、Cookie、私有素材贴进仓库或公开 Issue。
 
 ---
 

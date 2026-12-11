@@ -23,6 +23,24 @@ Choose a minimal video/motion stack by goal, not by tool count.
 
 HyperFrames, Remotion, GSAP, iart Motion Skills, Video ShotCraft, pyJianYingDraft, Blender MCP + Blender Skills, Three.js Skills, Faster-Whisper, FFmpeg.
 
+## Agent scenarios
+
+- Stack advisor: read README, llms.txt and docs/licensing.md; pick at most 4 tools by goal, duration/aspect and commercial use.
+- Setup agent: install the chosen skills/CLI and run a 15-second test project before scaling.
+- Storyboard agent: turn script/SRT into shot list and timeline with Video ShotCraft, iart Motion Skills or OpenMotion.
+- Asset/audio agent: generate B-roll, TTS, music and word-level captions with Gemini API CLI, gflow-cli, Tone.js and Faster-Whisper.
+- Build/render agent: implement HTML/React/Three.js scenes and render with HyperFrames, Remotion or Blender MCP.
+- QA agent: run ffprobe, sample 3 frames, check captions/safe area/audio sync, then compare the new cut with the previous one.
+- Delivery agent: generate JianYing/CapCut drafts with pyJianYingDraft/pyCapCut, then batch export with FFmpeg.
+
+## Agent boundaries
+
+- Do not install all tools at once.
+- Do not treat an unlicensed project as MIT.
+- Do not use SeeCut for commercial work.
+- Do not publish without human review of brand facts, copyright, likeness and final mix.
+- Do not put API keys, cookies or private assets in the repo or public issues.
+
 ## License
 
 The list content is MIT. Each linked project keeps its own license. Check the linked repository LICENSE before commercial use.
