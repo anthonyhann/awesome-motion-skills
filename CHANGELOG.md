@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15
+
+### Added
+
+- 新增 `Hookcut`（CancelYourSaas/hookcut-mcp，MIT）：MCP server + 6 个 Claude Code skills，把长视频剪成带品牌字幕的竖屏短片，加入「剪辑与口播」分类。
+
 ## 2026-12-11
 
 ### Added
