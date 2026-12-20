@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21
+
+### Added
+
+- 在「剪辑与口播」加入 OrkasVideoStudio，说明用 CLI / MCP 从现有素材剪出带字幕的 MP4。
+
 ## 2026-12-11
 
 ### Added
