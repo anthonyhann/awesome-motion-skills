@@ -313,6 +313,8 @@ https://github.com/anthonyhann/awesome-motion-skills 的 README、llms.txt、doc
 | **Editroom** | macOS 原生 4K 剪辑，调色/变速/字幕/响度，Claude/ChatGPT 通过 MCP 剪 | Mac AI 时间线剪辑 | MIT | [robbietilton/editroom](https://github.com/robbietilton/editroom) |
 | **OpenMontage** | 全自动管线：脚本 → 素材 → 剪辑 → Remotion 合成 | 全自动实验 | AGPL-3.0 | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) |
 | **gbro-collage-broll** | 半调纸拼贴 B-roll：口播 → 隐喻 → 静帧 → Gemini Omni 首尾帧 | 特定风格口播 | MIT | [pyang5166/gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) |
+| **OrkasVideoStudio** | CLI / MCP 裁剪原素材、加字幕并导出 MP4 | 用编程 Agent 将产品录屏或口播素材整理成可复剪短片 | MIT | [Orkas-AI/Orkas-VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) |
+
 
 ### 音频与字幕
 
